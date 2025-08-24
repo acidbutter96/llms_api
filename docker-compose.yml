@@ -10,6 +10,8 @@ services:
       - db
       - mongo
       - redis
+    volumes:
+      - ./app:/app/app
 
   db:
     image: postgres:15
@@ -44,6 +46,8 @@ services:
       - redis
       - db
       - mongo
+    volumes:
+      - ./app:/app/app
 
 volumes:
   pgdata:

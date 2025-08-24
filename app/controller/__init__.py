@@ -1,14 +1,11 @@
 from fastapi import APIRouter
 from app.controller import text_embedding
 
-router = APIRouter(
-    prefix="/controller",
-    tags=["controller"],
-    responses={404: {"description": "Not Found"}}
-)
+router = APIRouter()
 
 router.include_router(
     text_embedding.router,
+    prefix="/text-embedding",
     tags=["text embedding"],
 )
 
