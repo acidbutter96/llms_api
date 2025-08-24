@@ -1,14 +1,13 @@
 from sqlalchemy import create_engine
 from sqlalchemy.orm import declarative_base, sessionmaker
-import os
 
-DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./db.sqlite3")
+from app.config import env
 
 engine = create_engine(
-    DATABASE_URL,
+    env.DATABASE_URL,
     connect_args=(
         {"check_same_thread": False}
-        if DATABASE_URL.startswith("sqlite")
+        if env.DATABASE_URL.startswith("sqlite")
         else {}
     )
 )
@@ -17,4 +16,5 @@ SessionLocal = sessionmaker(
     autoflush=False,
     bind=engine
 )
+
 Base = declarative_base()

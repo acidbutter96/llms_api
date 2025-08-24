@@ -15,9 +15,11 @@ class Environments(BaseSettings):
         "API for managing and performing inference "
         "with LLMs"
     )
-    MONGO_URI: str | None = None
     ALLOWED_HOSTS: list[str] = ["*"]
     ENV: str | None = "Local"
+
+    DATABASE_URL: str = "sqlite:///./db.sqlite3"
+    MONGO_URI: str | None = None
     SENTENCE_MODEL: str = "all-MiniLM-L6-v2"
 
     @validator("MONGO_URI", pre=True)

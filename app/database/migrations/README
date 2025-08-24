@@ -1,0 +1,2 @@
+Alembic migrations for the SQL database.
+This directory contains env.py and versions/ with migration scripts.

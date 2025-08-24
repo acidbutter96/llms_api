@@ -1,1 +1,1 @@
-# pytest config or common fixtures can go here
+"""Pytest configuration and common fixtures (empty)."""
