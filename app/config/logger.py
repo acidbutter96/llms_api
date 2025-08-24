@@ -1,7 +1,7 @@
 import logging
-import os
 from pathlib import Path
 from urllib.parse import urlparse
+from .environments import env
 
 
 class _ColoredFormatter(logging.Formatter):
@@ -32,14 +32,13 @@ class _ColoredFormatter(logging.Formatter):
 def _setup_root_logger() -> None:
     import logging.handlers
 
-    # Configuration via environment variables
-    log_level = os.getenv("LOG_LEVEL", "INFO").upper()
-    log_http_url = os.getenv("LOG_HTTP_URL")  # e.g.: https://example.com/logs
-    max_bytes = int(os.getenv("LOG_MAX_BYTES", 5 * 1024 * 1024))
-    backup_count = int(os.getenv("LOG_BACKUP_COUNT", 5))
+    log_level = getattr(env, "LOG_LEVEL", "INFO").upper()
+    # e.g.: https://example.com/logs
+    log_http_url = getattr(env, "LOG_HTTP_URL", None)
+    max_bytes = int(getattr(env, "LOG_MAX_BYTES", 5 * 1024 * 1024))
+    backup_count = int(getattr(env, "LOG_BACKUP_COUNT", 5))
 
     # Create logs directory in the project root
-    # (assumes app/config/../.. => root). Fallback to CWD.
     try:
         project_root = Path(__file__).resolve().parents[2]
     except Exception:
@@ -70,7 +69,6 @@ def _setup_root_logger() -> None:
     file_handler.setLevel(logging.DEBUG)
     root.addHandler(file_handler)
 
-    # Optional: send logs via HTTP
     if log_http_url:
         try:
             parsed = urlparse(log_http_url)
@@ -100,8 +98,6 @@ def get_logger(name: str) -> logging.Logger:
     return logging.getLogger(name)
 
 
-# Configure immediately when importing this module
 _setup_root_logger()
 
-# Default API logger
 logger_api = get_logger("api")

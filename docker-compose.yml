@@ -28,6 +28,8 @@ services:
     restart: always
     environment:
       MONGO_INITDB_DATABASE: ${MONGO_DB}
+    ports:
+      - "27018:27017"
     volumes:
       - mongodata:/data/db
 

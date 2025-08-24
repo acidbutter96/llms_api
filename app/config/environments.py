@@ -22,6 +22,11 @@ class Environments(BaseSettings):
     MONGO_URI: str | None = None
     SENTENCE_MODEL: str = "all-MiniLM-L6-v2"
 
+    LOG_LEVEL: str = "INFO"
+    LOG_HTTP_URL: str | None = None
+    LOG_MAX_BYTES: int = 5 * 1024 * 1024
+    LOG_BACKUP_COUNT: int = 5
+
     @validator("MONGO_URI", pre=True)
     def assemble_mongo_connection(cls, v: str | None) -> str:
         if isinstance(v, str):
