@@ -1,5 +1,9 @@
-from pymongo import MongoClient
-import os
+from pymongo import MongoClient as PyMongo
 
-MONGO_URI = os.getenv("MONGO_URI", "mongodb://localhost:27017")
-mongo_client = MongoClient(MONGO_URI)
+from app.config import env
+
+
+class MongoClient(PyMongo):
+    def __init__(self):
+        super().__init__(env.MONGO_URI)
+        self.db = self.get_database("llms_db")

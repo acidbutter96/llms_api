@@ -1,20 +1,17 @@
-import os
-from typing import List, Optional
+from typing import List
 
-class EmbeddingService:
-    async def get_embedding(text: str) -> List[float]:
-        """Retorna o embedding do texto como lista de floats.
+from app.services.base import BaseService
 
-        Implementação carrega `sentence-transformers` sob demanda. Em runtime real,
-        instale `sentence-transformers` e `torch`.
+
+class EmbeddingService(BaseService):
+    def __init__(self,):
+        super().__init__()
+
+    async def get_embedding(self, text: str) -> List[float]:
         """
-        try:
-            from sentence_transformers import SentenceTransformer
-        except Exception as e:
-            raise RuntimeError("sentence-transformers não está instalado. Instale com pip install sentence-transformers torch") from e
+            Return a list of floats representing the embedding
+            of the input text.
+        """
 
-        if _model is None:
-            _model = SentenceTransformer(os.getenv("SENTENCE_MODEL", "all-MiniLM-L6-v2"))
-
-        emb = _model.encode(text)
+        emb = self._model.encode(text)
         return [float(x) for x in emb.tolist()]

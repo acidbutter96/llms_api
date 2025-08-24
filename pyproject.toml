@@ -1,20 +1,24 @@
 [tool.poetry]
 name = "llms_api"
-version = "0.1.0"
+version = "0.0.1"
 description = "Simple embedding API using FastAPI, SQLAlchemy, Alembic, Mongo and Celery"
 authors = ["Ambra"]
+package-mode = false
 
 [tool.poetry.dependencies]
 python = "^3.12"
 fastapi = "^0.95.0"
 uvicorn = "^0.18.0"
 pydantic = "^1.10.0"
-sentence-transformers = "^2.2.2"
-torch = "^2.0.0"
 sqlalchemy = "^1.4.41"
 alembic = "^1.7.1"
 pymongo = "^4.5.0"
 celery = "^5.3.6"
+python-dotenv = "^1.1.1"
+
+[tool.poetry.group.ai.dependencies]
+sentence-transformers = "^2.2.2"
+torch = "^2.0.0"
 
 [tool.poetry.group.dev.dependencies]
 pytest = "^8.0.0"
