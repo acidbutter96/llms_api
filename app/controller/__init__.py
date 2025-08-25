@@ -1,7 +1,9 @@
 from fastapi import APIRouter
 from app.controller import text_embedding, embedding_plot
 
-router = APIRouter()
+router = APIRouter(
+    prefix="/api"
+)
 
 router.include_router(
     text_embedding.router,

@@ -3,9 +3,10 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 from fastapi import APIRouter
-from fastapi.responses import StreamingResponse
-from app.database.embedding_mongo_repository import EmbeddingMongoRepository
 from sklearn.decomposition import PCA
+from fastapi.responses import StreamingResponse
+
+from app.database.embedding_mongo_repository import EmbeddingMongoRepository
 
 
 router = APIRouter(
