@@ -2,6 +2,7 @@ services:
   web:
     build: .
     command: uvicorn app.main:app --host 0.0.0.0 --port 7000
+    container_name: llm_api
     ports:
       - "7000:7000"
     env_file:
@@ -12,6 +13,9 @@ services:
       - redis
     volumes:
       - ./app:/app/app
+    networks:
+      - ai_research_explorer_network
+      - default
 
   db:
     image: postgres:15
@@ -57,3 +61,8 @@ volumes:
   pgdata:
   mongodata:
   redisdata:
+
+networks:
+  ai_research_explorer_network:
+    name: ai_research_explorer_network
+    driver: bridge
